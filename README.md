@@ -53,5 +53,13 @@ included in the "sample_configs" folder. Example commands to install and do a sh
 ## OS
 * Tested on a mac and linux (ubuntu)
 
+## What's new in v1.5.1.0
+* Gene tree divergence times keep 5 decimal places (in MY) instead of 3. This matters most for small ancestral populations and short time scales.
+* New optional setting, "recenter_gene_divergence", in the GeneTree section of the config file. "True" (the default) shifts the distribution of gene tree divergence times so its mode is at the species divergence time, as before. "False" leaves the distribution where it is. This matters for a lognormal; an exponential's mode is already at zero, so the setting makes no difference.
+* Setting "SpecKS_random_seed" now makes a run fully repeatable. If it is not set, it defaults to 84, and "evolver_random_seed" is left as the user set it.
+* SpecKS no longer prints the computer's environment variables when it starts.
+* The output file "gene_trees_with_lognorm_distributed_div_time.txt" is now "gene_trees_with_variations_in_div_time.txt".
+* Because of these changes, results differ slightly from earlier versions, even with the same seeds. The code from before this update is tagged v1.5.0.1.
+
 ## Referencing SpecKS
 * Please reference ["Accurate Inference of the Polyploid Continuum using Forward-time Simulations"](https://academic.oup.com/mbe/article/41/12/msae241/7902053) by T. Dunn and A. Sethuraman, 2024.
