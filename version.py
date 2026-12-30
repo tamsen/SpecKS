@@ -15,7 +15,9 @@ GLOBAL_public_version_info = [
     ["Retooling with emphasis on 2D continuum. And changed SPC terminology to DIV. ",
     "Aug 6, 2024", "v1.5.0.0"],
     ["Adding reviewer's' minor suggestions. Affects comments, exposes variables, adds warnings.",
-    "Oct 10, 2024", "v1.5.0.1"]
+    "Oct 10, 2024", "v1.5.0.1"],
+    ["More decimal places in gene tree divergence times, new recenter_gene_divergence setting, repeatable random seeds.",
+    "Dec 30, 2026", "v1.5.1.0"]
 ]
 
 

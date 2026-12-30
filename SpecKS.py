@@ -2,6 +2,7 @@
 The main entry point
 """
 import os
+import numpy as np
 import shutil
 import sys
 import polyploid_sim
@@ -35,12 +36,16 @@ def run_sim():
 
     if not conf.specks_random_seed: #if not set by the user...
         log.write_to_log('specks_random_seed not set by user')
-        conf.evolver_random_seed = 84
+        conf.specks_random_seed = 84
         log.write_to_log('specks_random_seed set to ' + str(conf.specks_random_seed)
                          + " by default.")
     else:
         log.write_to_log('specks_random_seed set to ' + str(conf.specks_random_seed)
                          + " by user.")
+
+    #scipy's distributions draw from numpy's global random state, so seed it here,
+    #to make the gene-tree divergence times and SSD births and deaths repeatable
+    np.random.seed(conf.specks_random_seed)
 
     #run the sim
     list_of_polyploids = make_polyploids(conf)
@@ -66,7 +71,6 @@ def setup(arguments):
     cwd=os.getcwd()
 
     print('Config file: %s' % config_file)
-    print("Current environment: %s" + str(os.environ))
     print("Current Working Directory:\t" + cwd)
     if conf.output_folder[0:2]== "./":
         conf.output_folder = os.path.join(os.getcwd(),conf.output_folder.replace("./",""))
